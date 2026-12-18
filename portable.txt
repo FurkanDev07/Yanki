@@ -1,0 +1,11 @@
+Taşınabilir mod işareti
+=======================
+
+Bu dosya Yankı.exe ile aynı klasörde durduğu sürece uygulama taşınabilir modda çalışır:
+
+  * Ayarlar, profil, sohbet verileri ve WebView2 profili %LocalAppData%\Yankı yerine
+    bu klasördeki "data" klasöründe tutulur (data\WebView2, data\settings.ini, data\runtime).
+  * Windows açılışında otomatik başlatma kayıt defterine yazılmaz (bu seçenek devre dışıdır).
+  * Klasörü başka bir bilgisayara kopyalayınca ayarlarınız da birlikte gelir.
+
+Normal (kurulu) modda çalışmasını isterseniz bu dosyayı silin.

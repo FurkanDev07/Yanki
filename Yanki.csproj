@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Yankı — tek dosyalık Windows masaüstü uygulaması (net48 + WebView2)
+       Kaynak ağacı GitHub deposu düzenine göre sadeleştirilmiştir; gömülen kaynak
+       adları (LogicalName) değişmediği için derlenen exe önceki sürümle aynıdır. -->
+
+  <PropertyGroup>
+    <!-- Exe adı: Yankı.exe -->
+    <AssemblyName>Yankı</AssemblyName>
+    <RootNamespace />
+    <!-- Derleme bilgileri Properties/AssemblyInfo.cs dosyasından gelir -->
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- ============================================================ gömülü kaynaklar -->
+  <ItemGroup>
+    <!-- WebView2 yönetilen derlemeleri (çalışma anında AssemblyResolve ile yüklenir) -->
+    <EmbeddedResource Include="third_party/webview2/Microsoft.Web.WebView2.Core.dll"
+                      LogicalName="dep.Microsoft.Web.WebView2.Core.dll" />
+    <EmbeddedResource Include="third_party/webview2/Microsoft.Web.WebView2.WinForms.dll"
+                      LogicalName="dep.Microsoft.Web.WebView2.WinForms.dll" />
+
+    <!-- Native WebView2 yükleyicileri (işlem mimarisine göre çıkarılır) -->
+    <EmbeddedResource Include="native/x64/WebView2Loader.dll"
+                      LogicalName="native.x64.WebView2Loader.dll" />
+    <EmbeddedResource Include="native/x86/WebView2Loader.dll"
+                      LogicalName="native.x86.WebView2Loader.dll" />
+    <EmbeddedResource Include="native/arm64/WebView2Loader.dll"
+                      LogicalName="native.arm64.WebView2Loader.dll" />
+
+    <!-- Arayüz: WebAssets.cs bunları https://fksohbet.example/ altından sunar -->
+    <EmbeddedResource Include="index.html" LogicalName="web/index.html" />
+    <EmbeddedResource Include="style.css" LogicalName="web/css/style.css" />
+    <EmbeddedResource Include="assets/Logo.png" LogicalName="web/assets/Logo.png" />
+    <EmbeddedResource Include="assets/Logo.svg" LogicalName="web/assets/Logo.svg" />
+    <EmbeddedResource Include="js/app.js" LogicalName="web/js/app.js" />
+    <EmbeddedResource Include="js/audio.js" LogicalName="web/js/audio.js" />
+    <EmbeddedResource Include="js/config.js" LogicalName="web/js/config.js" />
+    <EmbeddedResource Include="js/devices.js" LogicalName="web/js/devices.js" />
+    <EmbeddedResource Include="js/host.js" LogicalName="web/js/host.js" />
+    <EmbeddedResource Include="js/overlay.js" LogicalName="web/js/overlay.js" />
+    <EmbeddedResource Include="js/peer.js" LogicalName="web/js/peer.js" />
+    <EmbeddedResource Include="js/profile.js" LogicalName="web/js/profile.js" />
+    <EmbeddedResource Include="js/programs.js" LogicalName="web/js/programs.js" />
+    <EmbeddedResource Include="js/room.js" LogicalName="web/js/room.js" />
+    <EmbeddedResource Include="js/settings.js" LogicalName="web/js/settings.js" />
+    <EmbeddedResource Include="js/vendor/peerjs.min.js" LogicalName="web/js/vendor/peerjs.min.js" />
+    <EmbeddedResource Include="js/vendor/PEERJS-LICENSE.txt" LogicalName="web/js/vendor/PEERJS-LICENSE.txt" />
+  </ItemGroup>
+
+  <!-- Bu dosyalar exe'ye gömülür; çıktı klasörüne ayrıca kopyalanmaları gerekmez. -->
+  <ItemGroup>
+    <None Include="third_party/webview2/*.dll" CopyToOutputDirectory="Never" />
+    <None Include="native/*/WebView2Loader.dll" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <!-- ============================================================ başvurular -->
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>third_party/webview2/Microsoft.Web.WebView2.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms">
+      <HintPath>third_party/webview2/Microsoft.Web.WebView2.WinForms.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+
+</Project>

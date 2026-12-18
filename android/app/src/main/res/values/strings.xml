@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Uygulama adı: başlatıcıda, son uygulamalar ekranında ve bildirimlerde görünür -->
+    <string name="app_name">Yankı</string>
+
+    <!-- Görüşme bildirimi (CallService) -->
+    <string name="call_channel_name">Görüşme</string>
+    <string name="call_channel_desc">Görüşme sürerken gösterilir</string>
+    <string name="call_notification_title">Yankı</string>
+    <string name="call_notification_text">Görüşme sürüyor</string>
+
+    <!-- Mikrofon izni verilmezse gösterilen uyarı -->
+    <string name="mic_denied">Mikrofon izni verilmedi; sesin karşı tarafa gitmez.</string>
+</resources>

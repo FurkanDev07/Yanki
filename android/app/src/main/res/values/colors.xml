@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Arayüzün koyu arka planı (#0f0f0f) -->
+    <color name="yanki_bg">#FF0F0F0F</color>
+    <!-- Logodaki yeşil -->
+    <color name="yanki_green">#FF7CC142</color>
+</resources>

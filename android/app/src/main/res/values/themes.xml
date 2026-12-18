@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Arayüzün tamamı WebView'da çizilir; sistem çubuğu yalnızca koyu renge boyanır. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/yanki_bg</item>
+        <item name="android:colorBackground">@color/yanki_bg</item>
+        <item name="android:statusBarColor">@color/yanki_bg</item>
+        <item name="android:navigationBarColor">@color/yanki_bg</item>
+    </style>
+</resources>
